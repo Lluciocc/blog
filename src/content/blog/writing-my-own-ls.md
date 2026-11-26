@@ -3,6 +3,7 @@ title: "Writing My Own ls in C"
 slug: "writing-my-own-ls"
 date: "2026-11-27"
 description: "How I built my_ls at EPITECH, from reading directory entries to sorting timestamps, handling symlinks, and testing terminal output."
+banner: "/images/my-ls-terminal.png"
 labels: ["C", "EPITECH", "Linux", "Systems Programming"]
 authors: ["Lluciocc"]
 draft: false
@@ -17,6 +18,25 @@ One command exercises most of the implementation:
 ```
 
 It lists hidden entries, prints their metadata, puts the most recently modified entries first, and repeats the process inside each subdirectory. To make those options work together, I split the program into three stages: parse the arguments, collect the entries in memory, and display the result.
+
+## How the program is organized
+
+```mermaid
+flowchart TD
+    A["Parse options and paths"] --> B["Resolve operands"]
+    B --> C{"List directory contents?"}
+    C -->|Yes| D["Read entries and collect metadata"]
+    C -->|No| E["Collect operand metadata"]
+    D --> F["Store entries in linked lists"]
+    E --> F
+    F --> G["Apply the listing order"]
+    G --> H["Print names or long-format rows"]
+    H --> I{"Recurse into subdirectories?"}
+    I -->|Yes| D
+    I -->|No| J["Finish the current listing"]
+```
+
+The main loop handles the command-line paths. Inside each directory, the same collection, ordering, and display steps run again for every subdirectory visited with `-R`. With `-d`, directory operands go straight to the metadata collection for explicit paths.
 
 ## From arguments to entries
 
